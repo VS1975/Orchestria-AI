@@ -68,7 +68,9 @@ export default function AppHeader(): JSX.Element {
         >
           <CustomHeaderLogo className="h-5 w-5" />
         </Button>
-        <span className="hidden whitespace-nowrap text-sm font-semibold text-foreground lg:inline">Orchestria AI</span>
+        <span className="hidden whitespace-nowrap text-sm font-semibold text-foreground lg:inline">
+          Orchestria AI
+        </span>
         <CustomOrgSelector />
       </div>
 

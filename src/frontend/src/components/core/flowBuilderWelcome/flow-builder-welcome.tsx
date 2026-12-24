@@ -180,7 +180,9 @@ export function FlowBuilderWelcome({
         className="relative z-10 flex w-full max-w-[46rem] flex-col items-center gap-6 px-6"
         onClick={(e) => e.stopPropagation()}
       >
-        <span className="text-sm font-semibold tracking-wide text-primary">Orchestria AI</span>
+        <span className="text-sm font-semibold tracking-wide text-primary">
+          Orchestria AI
+        </span>
         <h1 className="text-center text-4xl font-semibold text-foreground">
           {showNoProviderState
             ? t("flowBuilderWelcome.titleNoProvider")
@@ -283,7 +285,10 @@ export function FlowBuilderWelcome({
             variant="outline"
             type="button"
             data-testid="orchestria-support-triage-starter"
-            disabled={message.length > 0 || SUPPORT_TRIAGE_STARTER.length > maxMessageLength}
+            disabled={
+              message.length > 0 ||
+              SUPPORT_TRIAGE_STARTER.length > maxMessageLength
+            }
             onClick={() => {
               setMessage(SUPPORT_TRIAGE_STARTER);
               textareaRef.current?.focus();

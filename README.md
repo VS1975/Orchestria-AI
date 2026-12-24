@@ -20,6 +20,26 @@ make run_cli
 
 Open http://127.0.0.1:7860. For hot reload, use `make backend` and `make frontend` in separate terminals. Configure a model provider using the existing UI; API costs depend on the provider. Do not commit credentials or expose a development server publicly.
 
+## Architecture and configuration
+
+React/Vite workflow canvas and assistant UI → Python/FastAPI API → LFX graph execution and provider integrations → configured model, tools and storage. Use [.env.example](.env.example) for optional settings, including `LANGFLOW_SUPERUSER_PASSWORD` (when automatic login is disabled), `LANGFLOW_DATABASE_URL` (custom database), and `LANGFLOW_HOST` / `LANGFLOW_PORT`. Configure model credentials through the existing UI.
+
+## Verification and limitations
+
+- Reviewed the original PR diff and assets; MIT license untouched. A pattern scan of 90 original added lines found no apparent secrets (not a full security audit).
+- Previous SVG/manifest checks passed. Six isolated assertions using extracted starter code and simulated state passed (enabled, fill, focus, existing-text guard, message-length guard, human-review instruction).
+- Updated logo mocks to target the new SVG and added component regression tests covering prompt fill, no automatic submission, existing text and message cap. The React/Jest suite was not executed.
+- Frontend build, full type-check/lint, runtime, visual checks remain unverified: no original PR/push CI runs and cloud checkout failed with a certificate-chain error. No screenshots are claimed. No paid APIs were invoked.
+- The starter asks the upstream assistant to draft a workflow; it is not a prebuilt execution graph, and approval must be implemented and validated in the generated flow.
+
+## Roadmap
+
+1. Run the existing frontend Jest, type-check and build workflows.
+2. Test the assistant and generated support-triage graph with a configured provider; verify that external actions require explicit approval.
+3. Capture genuine screenshots and add deterministic flow tests and error cases.
+
+See [PORTFOLIO.md](PORTFOLIO.md) for technical learning and resume notes.
+
 ## Attribution and license
 The original Langflow code and copyright remain subject to the [MIT license](LICENSE). The following original README is included for upstream context, setup and credit. The application is customized by the portfolio author only as described above.
 

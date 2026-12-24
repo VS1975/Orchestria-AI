@@ -223,6 +223,39 @@ describe("FlowBuilderWelcome", () => {
     });
   });
 
+  describe("support triage starter", () => {
+    const starterId = "orchestria-support-triage-starter";
+
+    it("fills the composer without submitting", async () => {
+      const props = makeProps();
+      render(<FlowBuilderWelcome {...props} />);
+
+      await userEvent.click(screen.getByTestId(starterId));
+      const textarea = screen.getByPlaceholderText(WELCOME_TEXTAREA_PLACEHOLDER);
+      expect((textarea as HTMLTextAreaElement).value).toContain(
+        "human review before any external action",
+      );
+      expect(textarea).toHaveFocus();
+      expect(props.onSubmit).not.toHaveBeenCalled();
+      expect(screen.getByTestId(starterId)).toBeDisabled();
+    });
+
+    it("does not overwrite an existing draft", () => {
+      render(<FlowBuilderWelcome {...makeProps()} />);
+      const textarea = screen.getByPlaceholderText(WELCOME_TEXTAREA_PLACEHOLDER);
+      fireEvent.change(textarea, { target: { value: "My existing draft" } });
+
+      expect(screen.getByTestId(starterId)).toBeDisabled();
+      expect(textarea).toHaveValue("My existing draft");
+    });
+
+    it("disables a starter that exceeds the configured message cap", () => {
+      useUtilityStore.getState().setAssistantMaxMessageLength(100);
+      render(<FlowBuilderWelcome {...makeProps()} />);
+      expect(screen.getByTestId(starterId)).toBeDisabled();
+    });
+  });
+
   describe("submit", () => {
     it("should_call_onSubmit_with_trimmed_text_when_user_clicks_send", async () => {
       const props = makeProps();
