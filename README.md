@@ -1,3 +1,30 @@
+# Orchestria AI
+
+![Orchestria AI mark](src/frontend/public/orchestria-mark.svg)
+
+An independent student portfolio fork of [Langflow](https://github.com/langflow-ai/langflow), the visual AI workflow and agent builder maintained by Langflow and its contributors. This fork retains upstream graph execution, provider integrations, authentication, API and MCP servers; it is not an official distribution.
+
+## Portfolio contributions
+- Original violet/navy SVG mark, browser metadata and web manifest.
+- Branded header, login title, project sidebar footer and flow-builder welcome screen using existing customization seams.
+- Violet primary actions and dark navy canvas/panels while retaining light theme support.
+- Support triage starter: a button loads an editable workflow-building prompt into the existing assistant composer. It asks for urgency classification, a draft, human approval, structured JSON and error handling. It does not execute or guarantee an approval gate; inspect and test the generated flow before use. It never overwrites existing text or submits automatically, and respects the configured assistant message cap.
+
+## Stack and local setup
+Python 3.11–3.14, FastAPI, React, TypeScript, Vite, Zustand and the upstream LFX execution engine. The source checkout requires uv, Node.js 20.19+, npm 10.9+ and make. From this fork's root:
+
+```bash
+make init
+make run_cli
+```
+
+Open http://127.0.0.1:7860. For hot reload, use `make backend` and `make frontend` in separate terminals. Configure a model provider using the existing UI; API costs depend on the provider. Do not commit credentials or expose a development server publicly.
+
+## Attribution and license
+The original Langflow code and copyright remain subject to the [MIT license](LICENSE). The following original README is included for upstream context, setup and credit. The application is customized by the portfolio author only as described above.
+
+---
+
 <!-- markdownlint-disable MD030 -->
 
 <picture>

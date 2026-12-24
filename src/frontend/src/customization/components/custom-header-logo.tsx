@@ -1,9 +1,9 @@
-import LangflowLogo from "@/assets/LangflowLogo.svg?react";
+import OrchestriaLogo from "@/assets/OrchestriaLogo.svg?react";
 
 /**
  * Seam for the mark inside the header's home button.
  *
- * OSS renders the Langflow logo. A distribution replaces this file when its
+ * This portfolio fork renders the Orchestria AI mark. A distribution replaces this file when its
  * brand guidelines govern what may appear in a product header — some forbid
  * using the application icon as a logo there — without forking AppHeader.
  *
@@ -11,7 +11,7 @@ import LangflowLogo from "@/assets/LangflowLogo.svg?react";
  * renders decoration only and stays `aria-hidden`.
  */
 export function CustomHeaderLogo({ className }: { className?: string }) {
-  return <LangflowLogo className={className} aria-hidden="true" />;
+  return <OrchestriaLogo className={className} aria-hidden="true" />;
 }
 
 export default CustomHeaderLogo;

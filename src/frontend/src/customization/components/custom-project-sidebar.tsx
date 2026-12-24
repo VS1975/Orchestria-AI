@@ -25,7 +25,7 @@ export function useCustomProjectSidebar(
   return {
     projects,
     tools: null,
-    footer: null,
+    footer: <span className="px-2 text-xs text-muted-foreground">Orchestria AI</span>,
   };
 }
 
