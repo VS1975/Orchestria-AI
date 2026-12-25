@@ -26,15 +26,15 @@ React/Vite workflow canvas and assistant UI → Python/FastAPI API → LFX graph
 
 ## Verification and limitations
 
-- Reviewed the original PR diff and assets; MIT license untouched. A pattern scan of 90 original added lines found no apparent secrets (not a full security audit).
-- Previous SVG/manifest checks passed. Six isolated assertions using extracted starter code and simulated state passed (enabled, fill, focus, existing-text guard, message-length guard, human-review instruction).
-- Updated logo mocks to target the new SVG and added component regression tests covering prompt fill, no automatic submission, existing text and message cap. The React/Jest suite was not executed.
-- Frontend build, full type-check/lint, runtime, visual checks remain unverified: no original PR/push CI runs and cloud checkout failed with a certificate-chain error. No screenshots are claimed. No paid APIs were invoked.
+- Reviewed the original PR diff and assets; MIT license untouched. Earlier pattern scanning found no apparent secrets (not a comprehensive security audit).
+- Cloud Vite production build passed on the original customization; 46 targeted Jest tests passed, including logo, starter/composer and header regression cases. After the login accessibility fix, all 109 accessibility suites (519 tests) passed in cloud verification and in the GitHub Actions accessibility workflow (run 51829676384). The 46 targeted checks also passed on the accessibility-fix commit.
+- Full TypeScript checking still exits with code 2. Using the same locked dependencies and compiler command (`tsc --noEmit --pretty false --project tsconfig.json`), the original base `b5ba8b0c219808e92c3d3478fd21886f049a8e8e` and final customization `11a1e65b65091eddef7a1fdb55bbd75bd988d88c` each produced 267 diagnostics across 93 files. The normalized diagnostic multisets match exactly (0 added, 0 removed). No errors were suppressed or tests disabled; the full type-check remains failing.
+- Inherited Mend failed during Semeru Java setup (HTTP 502); autofix.ci failed because its app is not installed on the fork. These are CI infrastructure/integration limitations, not passing checks. See PR #1 and Actions runs 51829676299 and 51829676347. Full backend/runtime, browser smoke tests and live provider workflows remain unverified. No screenshots or paid API calls are claimed.
 - The starter asks the upstream assistant to draft a workflow; it is not a prebuilt execution graph, and approval must be implemented and validated in the generated flow.
 
 ## Roadmap
 
-1. Run the existing frontend Jest, type-check and build workflows.
+1. Address the upstream TypeScript baseline separately without suppressing diagnostics.
 2. Test the assistant and generated support-triage graph with a configured provider; verify that external actions require explicit approval.
 3. Capture genuine screenshots and add deterministic flow tests and error cases.
 

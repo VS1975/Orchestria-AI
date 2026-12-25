@@ -14,7 +14,7 @@ React, TypeScript, Vite and Zustand frontend → Python/FastAPI services → LFX
 
 ## Verification and limitations
 
-Previous SVG/manifest checks passed. Six isolated assertions of extracted starter logic with simulated state passed. React/Jest component tests were added but not executed. No full frontend build, type-check, lint, backend, visual smoke test or screenshots. The original PR head had no recorded CI runs; cloud source checkout failed with a certificate-chain error. A configured model provider is needed for assistant execution. Human approval and error handling are instructions, not implemented enforcement in a flow. No paid APIs used.
+Cloud Vite production build passed on the original customization; 46 targeted Jest tests and 519/519 accessibility tests (109 suites) passed. The accessibility-fix commit `11a1e65b65091eddef7a1fdb55bbd75bd988d88c` passed the targeted tests and GitHub accessibility workflow (run 51829676384). The full TypeScript check remains failing (exit 2): exact original base `b5ba8b0c219808e92c3d3478fd21886f049a8e8e` and final customization each report 267 diagnostics across 93 files, matching after checkout-path normalization (0 added/removed). No diagnostics were suppressed. Inherited Mend Java setup failed with HTTP 502 and autofix.ci requires an uninstalled app. Full runtime, live model execution, browser smoke tests and visual screenshots remain unverified. Human approval and error handling are prompt instructions, not implemented workflow enforcement. No paid APIs were used.
 
 ## Interview questions
 
@@ -28,6 +28,6 @@ Previous SVG/manifest checks passed. Six isolated assertions of extracted starte
 
 - Customized MIT-licensed Langflow with a violet/navy React/TypeScript interface and original SVG branding.
 - Added a support-triage assistant prompt starter with composer safeguards, using the existing workflow-generation pipeline.
-- Added component regression cases and verified six isolated starter assertions; documented unverified build and runtime checks.
+- Added regression cases and corrected login accessibility naming; verified targeted and full accessibility tests and documented inherited TypeScript limitations.
 
 Upstream: [langflow-ai/langflow](https://github.com/langflow-ai/langflow). See [LICENSE](LICENSE).
