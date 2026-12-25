@@ -1,0 +1,44 @@
+name: Portfolio validation
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'src/frontend/**'
+      - '.github/workflows/portfolio-validation.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  frontend:
+    name: Focused frontend checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      CI: 'true'
+      HUSKY: '0'
+      PUPPETEER_SKIP_DOWNLOAD: 'true'
+    defaults:
+      run:
+        working-directory: src/frontend
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: src/frontend/package-lock.json
+      - name: Install locked frontend dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Run targeted customization tests
+        run: npm test -- --runInBand --runTestsByPath src/customization/components/__tests__/custom-header-logo.test.tsx src/components/core/flowBuilderWelcome/__tests__/flow-builder-welcome.test.tsx src/components/core/appHeaderComponent/__tests__/appHeader.a11y.test.tsx src/components/core/appHeaderComponent/__tests__/appHeader.countsSlot.test.tsx src/components/core/appHeaderComponent/__tests__/appHeader.notificationDropdown.test.tsx
+      - name: Build Vite frontend
+        env:
+          NODE_OPTIONS: --max-old-space-size=6144
+        run: npm run build
+      - name: Type-check frontend
+        run: npm exec --offline -- tsc --noEmit --pretty false --project tsconfig.json
