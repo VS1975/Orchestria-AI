@@ -18,6 +18,9 @@ import {
   type StarterTemplateNameKey,
 } from "./helpers/find-starter-template";
 
+const SUPPORT_TRIAGE_STARTER =
+  "Build a workflow that receives a support request, classifies urgency and category, drafts a response, and requires human review before any external action. Return structured JSON and include error handling.";
+
 const COMPOSER_MAX_HEIGHT_PX = 144; // 9rem — keeps the conversation above the composer readable
 
 interface FlowBuilderWelcomeProps {
@@ -177,6 +180,9 @@ export function FlowBuilderWelcome({
         className="relative z-10 flex w-full max-w-[46rem] flex-col items-center gap-6 px-6"
         onClick={(e) => e.stopPropagation()}
       >
+        <span className="text-sm font-semibold tracking-wide text-primary">
+          Orchestria AI
+        </span>
         <h1 className="text-center text-4xl font-semibold text-foreground">
           {showNoProviderState
             ? t("flowBuilderWelcome.titleNoProvider")
@@ -273,6 +279,23 @@ export function FlowBuilderWelcome({
               </div>
             </div>
           </div>
+        )}
+        {!showNoProviderState && (
+          <Button
+            variant="outline"
+            type="button"
+            data-testid="orchestria-support-triage-starter"
+            disabled={
+              message.length > 0 ||
+              SUPPORT_TRIAGE_STARTER.length > maxMessageLength
+            }
+            onClick={() => {
+              setMessage(SUPPORT_TRIAGE_STARTER);
+              textareaRef.current?.focus();
+            }}
+          >
+            Use support triage starter
+          </Button>
         )}
         {isProviderModalOpen && (
           <ModelProviderModal

@@ -133,16 +133,19 @@ export default function LoginPage(): JSX.Element {
               title={t("common.langflowLogo")}
               className="h-12 w-12 text-foreground"
             />
-            <h1 className="pl-3 text-center text-5xl font-semibold tracking-tight">
+            <h1
+              id="login-brand-title"
+              className="pl-3 text-center text-5xl font-semibold tracking-tight"
+            >
               <CustomLoginBrandTitle />
             </h1>
           </div>
           <section
-            aria-labelledby="login-form-title"
+            aria-labelledby="login-brand-title login-form-title"
             className="w-full rounded-xl border border-border bg-card p-8 shadow-2xl shadow-black/10 dark:shadow-black/40 sm:p-10"
           >
             <h2 id="login-form-title" className="sr-only">
-              {t("auth.loginTitle")}
+              {t("auth.signInButton")}
             </h2>
             <div className="flex flex-col gap-5">
               <CustomLoginFormGate>

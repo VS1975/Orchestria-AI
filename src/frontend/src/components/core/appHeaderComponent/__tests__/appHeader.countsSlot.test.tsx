@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import AppHeader from "../index";
 
-jest.mock("@/assets/LangflowLogo.svg?react", () => ({
+jest.mock("@/assets/OrchestriaLogo.svg?react", () => ({
   __esModule: true,
   default: () => null,
 }));

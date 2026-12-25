@@ -27,17 +27,17 @@
        fills, which 1.4.11 does not cover and which must stay light. */
     --control-boundary: 240 6% 57%; /* hsl(240, 6%, 57%) — #8b8b98 */
     --primary-foreground: 0 0% 100%; /* hsl(0, 0%, 100%) */
-    --primary: 0 0% 0%; /* hsl(0, 0%, 0%) */
+    --primary: 263 70% 43%;
     --secondary: 0 0% 100%; /* hsl(0, 0%, 100%) */
     --secondary-foreground: 240 4% 16%; /* hsl(240, 4%, 16%) */
-    --accent: 240 5% 96%; /* hsl(240, 5%, 96%) */
+    --accent: 260 55% 96%;
     --accent-foreground: 0 0% 0%; /* hsl(0, 0%, 0%) */
     --destructive: 0 72% 45%; /* hsl(0, 72%, 45%) */
     --destructive-foreground: 0 0% 100%; /* hsl(0, 0%, 100%) */
     --accent-amber: 26 90% 37%; /* hsl(26, 90%, 37%) */
     --accent-amber-foreground: 26 90% 37%; /* hsl(26, 90%, 37%) */
-    --ring: 0 0% 0%; /* hsl(0, 0%, 0%) */
-    --primary-hover: 240 4% 16%; /* hsl(240, 4%, 16%) */
+    --ring: 263 70% 43%;
+    --primary-hover: 263 70% 35%;
     --secondary-hover: 240 6% 90%; /* hsl(240, 6%, 90%) */
     --placeholder-foreground: 240 5% 40%; /* hsl(240, 5%, 40%) — darkened for WCAG 1.4.3 contrast ≥4.5:1 on white */
     --canvas: 240 5% 96%; /* hsl(240, 5%, 96%) */
@@ -226,33 +226,33 @@
 
   .dark {
     --foreground: 0 0% 100%; /* hsl(0, 0%, 100%) */
-    --background: 240 6% 10%; /* hsl(240, 6%, 10%) */
-    --muted: 240 4% 16%; /* hsl(240, 4%, 16%) */
+    --background: 228 40% 12%;
+    --muted: 228 31% 18%;
     --muted-foreground: 240 5% 65%; /* hsl(240, 5%, 65%) */
-    --card: 240 6% 10%; /* hsl(240, 6%, 10%) */
+    --card: 228 40% 12%;
     --card-foreground: 0 0% 100%; /* hsl(0, 0%, 100%) */
-    --popover: 240 6% 10%; /* hsl(240, 6%, 10%) */
+    --popover: 228 35% 15%;
     --popover-foreground: 0 0% 100%; /* hsl(0, 0%, 100%) */
-    --border: 240 5% 26%; /* hsl(240, 5%, 26%) */
-    --input: 240 5% 34%; /* hsl(240, 5%, 34%) */
+    --border: 229 25% 29%;
+    --input: 229 25% 35%;
     /* See :root. Measured against the surfaces controls actually sit on in
        dark mode: 3.37:1 on --muted (#27272a, the worst case), 4.01:1 on
        --background (#18181b), 4.75:1 on --canvas (#000). */
-    --control-boundary: 240 5% 49%; /* hsl(240, 5%, 49%) — #777783 */
-    --primary-foreground: 0 0% 0%; /* hsl(0, 0%, 0%) */
-    --primary: 0 0% 100%; /* hsl(0, 0%, 100%) */
-    --secondary: 0 0% 0%; /* hsl(0, 0%, 0%) */
+    --control-boundary: 229 22% 54%;
+    --primary-foreground: 228 40% 12%;
+    --primary: 263 90% 78%;
+    --secondary: 228 35% 15%;
     --secondary-foreground: 240 6% 90%; /* hsl(240, 6%, 90%) */
-    --accent: 240 4% 16%; /* hsl(240, 4%, 16%) */
+    --accent: 252 31% 22%;
     --accent-foreground: 0 0% 100%; /* hsl(0, 0%, 100%) */
     --destructive: 0 84% 60%; /* hsl(0, 84%, 60%) */
     --destructive-foreground: 0 0% 100%; /* hsl(0, 0%, 100%) */
-    --ring: 0 0% 100%; /* hsl(0, 0%, 100%) */
-    --primary-hover: 240 6% 90%; /* hsl(240, 6%, 90%) */
-    --secondary-hover: 240 4% 16%; /* hsl(240, 4%, 16%) */
+    --ring: 263 90% 78%;
+    --primary-hover: 263 95% 87%;
+    --secondary-hover: 228 31% 21%;
     --placeholder-foreground: 240 4% 63%; /* hsl(240, 4%, 63%) — lightened for WCAG 1.4.3 ≥4.5:1 on dark bg */
-    --canvas: 0 0% 0%; /* hsl(0, 0%, 0%) */
-    --canvas-dot: 240 5.3% 26.1%; /* hsl(240, 5.3%, 26.1%) */
+    --canvas: 230 42% 8%;
+    --canvas-dot: 230 25% 30%;
 
     --accent-emerald: 164 86% 16%; /* hsl(164, 86%, 16%) */
     --accent-emerald-foreground: 158 64% 52%; /* hsl(158, 64%, 52%) */
